@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Monte uma rotina diária do seu jeito.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Meu Dia — Rotina personalizada</title>
+  <style>
+    :root{color-scheme:light;--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef}
+    *{box-sizing:border-box} body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:28px 18px 34px}
+    .wrap{max-width:760px;margin:auto;padding:0 16px} h1{font-size:28px;margin:0 0 5px} header p{margin:0;color:#dbeafe}
+    main{padding:20px 0 48px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 5px 20px #1725540a}
+    h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white;color:var(--ink)}
+    textarea{min-height:82px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+    button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:white;font:700 15px system-ui;cursor:pointer}
+    button.secondary{background:var(--pale);color:var(--navy);border:1px solid #bfdbfe}
+    button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+    .item:last-child{border-bottom:0}.time{font-weight:800;color:var(--blue);min-width:108px;font-variant-numeric:tabular-nums}
+    .item strong{display:block}.item small{color:var(--muted)}.item button{margin-left:auto;padding:7px 10px;font-size:12px}
+    .empty{color:var(--muted);text-align:center;padding:20px}.tag{display:inline-block;background:var(--pale);color:var(--navy);padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+    .notice{font-size:13px;color:var(--muted);margin:12px 0 0}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}header{padding-top:23px}.time{min-width:90px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><h1>☀️ Meu Dia</h1><p>Uma rotina que combina com você — e não o contrário.</p></div></header>
+<main class="wrap">
+  <section class="panel">
+    <h2>1. Conte como é seu dia</h2>
+    <div class="grid">
+      <div><label for="wake">Que horas você acorda?</label><input id="wake" type="time" value="07:00"></div>
+      <div><label for="sleep">Que horas vai dormir?</label><input id="sleep" type="time" value="22:00"></div>
+      <div><label for="schoolStart">Compromisso fixo começa (opcional)</label><input id="schoolStart" type="time"></div>
+      <div><label for="schoolEnd">Compromisso fixo termina (opcional)</label><input id="schoolEnd" type="time"></div>
+    </div>
+    <p class="hint">Ex.: horário da escola, curso ou trabalho. Se não tiver, deixe em branco.</p>
+    <div style="margin-top:13px"><label for="likes">O que você gosta de fazer?</label><textarea id="likes" placeholder="Ex.: jogar futebol, jogar videogame, desenhar, ler, passear..."></textarea></div>
+    <div style="margin-top:13px"><label for="goals">O que quer incluir ou melhorar?</label><textarea id="goals" placeholder="Ex.: estudar matemática, organizar o quarto, praticar inglês..."></textarea></div>
+    <div style="margin-top:13px"><label for="energy">Em que período você costuma ter mais disposição?</label>
+      <select id="energy"><option value="morning">De manhã</option><option value="afternoon" selected>À tarde</option><option value="evening">À noite</option></select>
+    </div>
+    <div class="actions"><button id="generate">✨ Criar minha rotina</button><button class="secondary" id="saveProfile">Salvar preferências</button></div>
+    <p class="notice">A rotina é uma sugestão flexível. Ajuste os horários para combinar com sua realidade e reserve tempo para descansar.</p>
+  </section>
+
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h2 style="margin-bottom:3px">2. Sua programação</h2><span class="tag" id="dayLabel">Meu dia</span></div>
+      <button class="secondary" id="clear">Limpar rotina</button>
+    </div>
+    <div id="schedule" class="empty">Preencha suas preferências e toque em “Criar minha rotina”.</div>
+    <div class="actions"><button class="secondary" id="print">Imprimir / salvar em PDF</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Adicionar atividade</h2>
+    <div class="grid">
+      <div><label for="newTime">Horário</label><input id="newTime" type="time" value="18:00"></div>
+      <div><label for="newDuration">Duração (minutos)</label><input id="newDuration" type="number" min="5" max="360" value="30"></div>
+    </div>
+    <div style="margin-top:12px"><label for="newTitle">Atividade</label><input id="newTitle" placeholder="Ex.: Treinar futebol"></div>
+    <div class="actions"><button id="add">＋ Adicionar à rotina</button></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let activities = JSON.parse(localStorage.getItem('meuDiaActivities') || '[]');
+let profile = JSON.parse(localStorage.getItem('meuDiaProfile') || 'null');
+const mins = t => {const [h,m]=t.split(':').map(Number);return h*60+m};
+const clock = n => `${String(Math.floor(n/60)%24).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem('meuDiaActivities',JSON.stringify(activities));render()}
+function render(){
+  const box=$('schedule');
+  activities.sort((a,b)=>a.start-b.start);
+  if(!activities.length){box.className='empty';box.textContent='Sua rotina ainda está vazia.';return}
+  box.className='';
+  box.innerHTML=activities.map((a,i)=>`<div class="item"><div class="time">${clock(a.start)} – ${clock(a.end)}</div><div style="flex:1"><strong>${esc(a.title)}</strong><small>${a.duration} min</small></div><button class="danger" data-del="${i}" aria-label="Remover atividade">Remover</button></div>`).join('');
+  box.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{activities.splice(Number(b.dataset.del),1);save()}));
+}
+function add(title,start,duration){
+  if(!title.trim()||!Number.isFinite(start)||!Number.isFinite(duration)||duration<5)return;
+  activities.push({title:title.trim(),start,end:start+duration,duration});
+}
+function generate(){
+  const wake=mins($('wake').value), sleep=mins($('sleep').value);
+  if(!Number.isFinite(wake)||!Number.isFinite(sleep)||sleep<=wake){alert('Confira os horários: dormir precisa ser depois de acordar.');return}
+  const likes=$('likes').value.toLowerCase(), goals=$('goals').value.toLowerCase(), energy=$('energy').value;
+  activities=[];
+  const fixedStart=$('schoolStart').value?mins($('schoolStart').value):null;
+  const fixedEnd=$('schoolEnd').value?mins($('schoolEnd').value):null;
+  add('Acordar, higiene e arrumar a cama',wake,30);
+  add('Café da manhã',wake+30,30);
+  if(fixedStart!==null&&fixedEnd!==null&&fixedEnd>fixedStart){
+    add('Escola / compromisso fixo',fixedStart,fixedEnd-fixedStart);
+    if(fixedStart>wake+60)add('Tempo para se preparar e deslocar',Math.max(wake+60,fixedStart-30),Math.min(30,fixedStart-(wake+60)));
+  }
+  const busy=fixedStart!==null&&fixedEnd!==null&&fixedEnd>fixedStart;
+  const midday=busy?fixedEnd:wake+180;
+  if(midday+45<sleep)add('Almoço e pausa',Math.max(midday,wake+120),45);
+  let studyStart=energy==='morning'?wake+90:(energy==='afternoon'?Math.max(midday+60,wake+240):Math.max(sleep-240,wake+300));
+  if(busy&&studyStart>=fixedStart&&studyStart<fixedEnd)studyStart=fixedEnd+30;
+  if(studyStart+50<sleep)add(goals.includes('estud')?'Estudo / tarefa prioritária':'Estudo ou aprendizado',studyStart,50);
+  let hobby=likes.includes('futebol')?'Futebol / atividade física':likes.includes('jogo')?'Tempo para videogame':likes.includes('desenh')?'Desenho / criatividade':'Hobby que você gosta';
+  let hobbyStart=Math.min(sleep-150,Math.max(studyStart+70,midday+100));
+  if(busy&&hobbyStart>=fixedStart&&hobbyStart<fixedEnd)hobbyStart=fixedEnd+60;
+  if(hobbyStart+45<sleep)add(hobby,hobbyStart,45);
+  if(goals.trim()&& !goals.includes('estud') && hobbyStart+70<sleep)add('Praticar: '+goals.split(/[,.;]/)[0],hobbyStart+60,30);
+  add('Tempo livre / família',Math.max(wake+60,sleep-110),40);
+  add('Desacelerar e se preparar para dormir',sleep-60,60);
+  $('dayLabel').textContent='Rotina sugerida • '+new Date().toLocaleDateString('pt-BR');
+  save();
+}
+$('generate').addEventListener('click',generate);
+$('saveProfile').addEventListener('click',()=>{
+  profile={wake:$('wake').value,sleep:$('sleep').value,schoolStart:$('schoolStart').value,schoolEnd:$('schoolEnd').value,likes:$('likes').value,goals:$('goals').value,energy:$('energy').value};
+  localStorage.setItem('meuDiaProfile',JSON.stringify(profile));alert('Preferências salvas neste aparelho!');
+});
+$('add').addEventListener('click',()=>{
+  const t=$('newTime').value,d=Number($('newDuration').value),name=$('newTitle').value;
+  if(!t||!name.trim()||d<5){alert('Informe atividade, horário e duração válida.');return}
+  add(name,mins(t),d);$('newTitle').value='';save();
+});
+$('clear').addEventListener('click',()=>{if(confirm('Apagar todas as atividades da rotina?')){activities=[];save()}});
+$('print').addEventListener('click',()=>window.print());
+if(profile){for(const k of Object.keys(profile))if($(k))$(k).value=profile[k]}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+</script>
+</body>
+</html>

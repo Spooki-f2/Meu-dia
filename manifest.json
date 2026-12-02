@@ -1,0 +1,10 @@
+{
+  "name": "Meu Dia — Rotina personalizada",
+  "short_name": "Meu Dia",
+  "description": "Organize seu dia de acordo com seus gostos e objetivos.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#172554",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
