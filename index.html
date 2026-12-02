@@ -1,140 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172554">
-  <meta name="description" content="Monte uma rotina diária do seu jeito.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>Meu Dia — Rotina personalizada</title>
-  <style>
-    :root{color-scheme:light;--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef}
-    *{box-sizing:border-box} body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:28px 18px 34px}
-    .wrap{max-width:760px;margin:auto;padding:0 16px} h1{font-size:28px;margin:0 0 5px} header p{margin:0;color:#dbeafe}
-    main{padding:20px 0 48px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 5px 20px #1725540a}
-    h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
-    input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white;color:var(--ink)}
-    textarea{min-height:82px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}
-    button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:white;font:700 15px system-ui;cursor:pointer}
-    button.secondary{background:var(--pale);color:var(--navy);border:1px solid #bfdbfe}
-    button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
-    .item:last-child{border-bottom:0}.time{font-weight:800;color:var(--blue);min-width:108px;font-variant-numeric:tabular-nums}
-    .item strong{display:block}.item small{color:var(--muted)}.item button{margin-left:auto;padding:7px 10px;font-size:12px}
-    .empty{color:var(--muted);text-align:center;padding:20px}.tag{display:inline-block;background:var(--pale);color:var(--navy);padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
-    .notice{font-size:13px;color:var(--muted);margin:12px 0 0}
-    @media(max-width:520px){.grid{grid-template-columns:1fr}header{padding-top:23px}.time{min-width:90px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Meu Dia — Rotina personalizada</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--green:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:27px 18px 32px}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+h1{font-size:29px;margin:0}header p{margin:4px 0 0;color:#dbeafe}
+main{padding:20px 0 45px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 20px #1725540a}
+h2{font-size:19px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--blue);color:white;font:700 14px system-ui;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--navy);border:1px solid #bfdbfe}
+button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--pale);border-radius:13px;padding:12px 5px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.progress-bg{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#16a34a);transition:width .3s}
+.progress-label{display:flex;justify-content:space-between;font-size:13px}
+.item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:21px;height:21px;accent-color:var(--green);flex-shrink:0}
+.info{flex:1;min-width:0}.info strong{display:block}.info small{color:var(--muted)}
+.item.done strong{text-decoration:line-through;color:#94a3b8}
+.time{font-size:12px;color:var(--blue);font-weight:800}
+.item button{padding:7px 9px;font-size:12px}
+.tag{display:inline-block;background:var(--pale);color:var(--navy);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.notice{font-size:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.history-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.history-item summary{cursor:pointer;font-weight:700}
+.history-item small{color:var(--muted)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{gap:5px}.stat strong{font-size:20px}}
+@media print{button{display:none!important}body{background:white}.panel{box-shadow:none}}
+</style>
 </head>
 <body>
-<header><div class="wrap"><h1>☀️ Meu Dia</h1><p>Uma rotina que combina com você — e não o contrário.</p></div></header>
+<header><div class="wrap"><h1>☀️ Meu Dia</h1><p>Sua rotina, suas metas, seu progresso!</p></div></header>
 <main class="wrap">
-  <section class="panel">
-    <h2>1. Conte como é seu dia</h2>
-    <div class="grid">
-      <div><label for="wake">Que horas você acorda?</label><input id="wake" type="time" value="07:00"></div>
-      <div><label for="sleep">Que horas vai dormir?</label><input id="sleep" type="time" value="22:00"></div>
-      <div><label for="schoolStart">Compromisso fixo começa (opcional)</label><input id="schoolStart" type="time"></div>
-      <div><label for="schoolEnd">Compromisso fixo termina (opcional)</label><input id="schoolEnd" type="time"></div>
-    </div>
-    <p class="hint">Ex.: horário da escola, curso ou trabalho. Se não tiver, deixe em branco.</p>
-    <div style="margin-top:13px"><label for="likes">O que você gosta de fazer?</label><textarea id="likes" placeholder="Ex.: jogar futebol, jogar videogame, desenhar, ler, passear..."></textarea></div>
-    <div style="margin-top:13px"><label for="goals">O que quer incluir ou melhorar?</label><textarea id="goals" placeholder="Ex.: estudar matemática, organizar o quarto, praticar inglês..."></textarea></div>
-    <div style="margin-top:13px"><label for="energy">Em que período você costuma ter mais disposição?</label>
-      <select id="energy"><option value="morning">De manhã</option><option value="afternoon" selected>À tarde</option><option value="evening">À noite</option></select>
-    </div>
-    <div class="actions"><button id="generate">✨ Criar minha rotina</button><button class="secondary" id="saveProfile">Salvar preferências</button></div>
-    <p class="notice">A rotina é uma sugestão flexível. Ajuste os horários para combinar com sua realidade e reserve tempo para descansar.</p>
-  </section>
+<section class="panel">
+<h2>🏆 Seu progresso</h2>
+<div class="stats">
+<div class="stat"><strong id="streak">0 🔥</strong><span>Dias seguidos</span></div>
+<div class="stat"><strong id="totalDays">0</strong><span>Dias registrados</span></div>
+<div class="stat"><strong id="dayNumber">1</strong><span>Dia da sequência</span></div>
+</div>
+<div style="margin-top:18px">
+<div class="progress-label"><span>Progresso de hoje</span><strong id="percent">0%</strong></div>
+<div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+<small id="progressText" class="notice">Marque suas atividades para acompanhar seu progresso.</small>
+</div>
+</section>
 
-  <section class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div><h2 style="margin-bottom:3px">2. Sua programação</h2><span class="tag" id="dayLabel">Meu dia</span></div>
-      <button class="secondary" id="clear">Limpar rotina</button>
-    </div>
-    <div id="schedule" class="empty">Preencha suas preferências e toque em “Criar minha rotina”.</div>
-    <div class="actions"><button class="secondary" id="print">Imprimir / salvar em PDF</button></div>
-  </section>
+<section class="panel">
+<h2>1. Personalize sua rotina</h2>
+<div class="grid">
+<div><label for="wake">Que horas acorda?</label><input id="wake" type="time" value="07:00"></div>
+<div><label for="sleep">Que horas dorme?</label><input id="sleep" type="time" value="22:00"></div>
+<div><label for="schoolStart">Compromisso começa</label><input id="schoolStart" type="time"></div>
+<div><label for="schoolEnd">Compromisso termina</label><input id="schoolEnd" type="time"></div>
+</div>
+<p class="notice">Ex.: escola, curso ou outro compromisso. Se não tiver, deixe em branco.</p>
+<div style="margin-top:13px"><label for="likes">O que você gosta de fazer?</label><textarea id="likes" placeholder="Ex.: futebol, videogame, desenhar..."></textarea></div>
+<div style="margin-top:13px"><label for="goals">O que quer incluir ou melhorar?</label><textarea id="goals" placeholder="Ex.: estudar matemática, aprender inglês..."></textarea></div>
+<div style="margin-top:13px"><label for="energy">Quando tem mais disposição?</label>
+<select id="energy"><option value="morning">De manhã</option><option value="afternoon" selected>À tarde</option><option value="evening">À noite</option></select></div>
+<div class="actions"><button id="generate">✨ Criar minha rotina</button><button class="secondary" id="saveProfile">Salvar preferências</button></div>
+</section>
 
-  <section class="panel">
-    <h2>3. Adicionar atividade</h2>
-    <div class="grid">
-      <div><label for="newTime">Horário</label><input id="newTime" type="time" value="18:00"></div>
-      <div><label for="newDuration">Duração (minutos)</label><input id="newDuration" type="number" min="5" max="360" value="30"></div>
-    </div>
-    <div style="margin-top:12px"><label for="newTitle">Atividade</label><input id="newTitle" placeholder="Ex.: Treinar futebol"></div>
-    <div class="actions"><button id="add">＋ Adicionar à rotina</button></div>
-  </section>
+<section class="panel">
+<h2>2. Minha programação</h2>
+<span class="tag" id="dayLabel">Meu dia</span>
+<div id="schedule" class="empty">Preencha suas preferências e toque em “Criar minha rotina”.</div>
+<div class="actions"><button class="secondary" id="clear">Limpar rotina de hoje</button><button class="secondary" id="print">Imprimir / salvar em PDF</button></div>
+<p class="notice">Marque a caixinha quando concluir cada atividade.</p>
+</section>
+
+<section class="panel">
+<h2>3. Adicionar atividade</h2>
+<div class="grid">
+<div><label for="newTime">Horário</label><input id="newTime" type="time" value="18:00"></div>
+<div><label for="newDuration">Duração (minutos)</label><input id="newDuration" type="number" min="5" max="360" value="30"></div>
+</div>
+<div style="margin-top:12px"><label for="newTitle">Atividade</label><input id="newTitle" placeholder="Ex.: Treinar futebol"></div>
+<div class="actions"><button id="add">＋ Adicionar à rotina</button></div>
+</section>
+
+<section class="panel">
+<h2>📅 Histórico de dias</h2>
+<p class="notice">Veja como foi seu progresso nos dias anteriores.</p>
+<div id="history" class="empty">Seu histórico aparecerá aqui.</div>
+</section>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
-let activities = JSON.parse(localStorage.getItem('meuDiaActivities') || '[]');
-let profile = JSON.parse(localStorage.getItem('meuDiaProfile') || 'null');
-const mins = t => {const [h,m]=t.split(':').map(Number);return h*60+m};
+const today = () => {
+ const d = new Date();
+ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+};
+const dateLabel = key => {
+ const [y,m,d] = key.split('-').map(Number);
+ return new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+};
+const mins = t => {const [h,m]=t.split(':').map(Number);return h*60+m;};
 const clock = n => `${String(Math.floor(n/60)%24).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('meuDiaActivities',JSON.stringify(activities));render()}
-function render(){
-  const box=$('schedule');
-  activities.sort((a,b)=>a.start-b.start);
-  if(!activities.length){box.className='empty';box.textContent='Sua rotina ainda está vazia.';return}
-  box.className='';
-  box.innerHTML=activities.map((a,i)=>`<div class="item"><div class="time">${clock(a.start)} – ${clock(a.end)}</div><div style="flex:1"><strong>${esc(a.title)}</strong><small>${a.duration} min</small></div><button class="danger" data-del="${i}" aria-label="Remover atividade">Remover</button></div>`).join('');
-  box.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{activities.splice(Number(b.dataset.del),1);save()}));
-}
+const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let data;
+try { data = JSON.parse(localStorage.getItem('meuDiaV2') || 'null'); } catch(e) { data = null; }
+if(!data || typeof data !== 'object' || !data.days) data = {days:{},profile:null};
+
+function getDay(key){if(!data.days[key]) data.days[key]={activities:[]};return data.days[key];}
+let current = getDay(today());
+
+function save(){localStorage.setItem('meuDiaV2',JSON.stringify(data));}
 function add(title,start,duration){
-  if(!title.trim()||!Number.isFinite(start)||!Number.isFinite(duration)||duration<5)return;
-  activities.push({title:title.trim(),start,end:start+duration,duration});
+ if(!title.trim() || !Number.isFinite(start) || !Number.isFinite(duration) || duration<5 || duration>360) return;
+ current.activities.push({id:String(Date.now()+Math.random()),title:title.trim(),start,duration,done:false});
+}
+function sorted(day){return [...day.activities].sort((a,b)=>a.start-b.start);}
+function completed(day){return !!day && day.activities.length>0 && day.activities.every(a=>a.done);}
+function percentage(){
+ const list=current.activities;
+ return list.length ? Math.round(list.filter(a=>a.done).length/list.length*100) : 0;
+}
+function getStreak(){
+ let n=0,d=new Date();
+ if(!completed(data.days[today()])) d.setDate(d.getDate()-1);
+ while(n<10000){
+  const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(!completed(data.days[k])) break;
+  n++;d.setDate(d.getDate()-1);
+ }
+ return n;
+}
+function render(){
+ current=getDay(today());
+ const list=sorted(current);
+ $('dayLabel').textContent='📅 '+dateLabel(today());
+ const box=$('schedule');
+ if(!list.length){box.className='empty';box.textContent='Sua rotina está vazia. Crie uma rotina ou adicione atividades.';}
+ else{
+  box.className='';
+  box.innerHTML=list.map(a=>`<div class="item ${a.done?'done':''}">
+  <input type="checkbox" data-check="${a.id}" ${a.done?'checked':''} aria-label="Concluir atividade">
+  <div class="info"><span class="time">${clock(a.start)} · ${a.duration} min</span><strong>${escapeHTML(a.title)}</strong><small>${a.done?'✅ Concluída':'⏳ Pendente'}</small></div>
+  <button class="danger" data-delete="${a.id}">Excluir</button></div>`).join('');
+  box.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{
+   const a=current.activities.find(x=>x.id===el.dataset.check);if(a)a.done=el.checked;save();render();
+  }));
+  box.querySelectorAll('[data-delete]').forEach(el=>el.addEventListener('click',()=>{
+   current.activities=current.activities.filter(x=>x.id!==el.dataset.delete);save();render();
+  }));
+ }
+ const p=percentage(),done=current.activities.filter(a=>a.done).length;
+ $('percent').textContent=p+'%';$('progress').style.width=p+'%';
+ $('progressText').textContent=current.activities.length?`${done} de ${current.activities.length} atividades concluídas.`:'Adicione atividades para acompanhar seu progresso.';
+ $('streak').textContent=getStreak()+' 🔥';
+ const days=Object.keys(data.days).filter(k=>data.days[k].activities.length>0).sort();
+ $('totalDays').textContent=days.length;
+ let number=1;
+ if(days.length){const first=new Date(days[0]+'T12:00:00'),last=new Date(today()+'T12:00:00');number=Math.floor((last-first)/86400000)+1;}
+ $('dayNumber').textContent=number;
+ renderHistory();
+}
+function renderHistory(){
+ const box=$('history');
+ const days=Object.keys(data.days).filter(k=>k!==today()&&data.days[k].activities.length>0).sort().reverse();
+ if(!days.length){box.className='empty';box.textContent='Seus dias anteriores aparecerão aqui.';return;}
+ box.className='';
+ box.innerHTML=days.map(k=>{
+  const day=data.days[k],total=day.activities.length,done=day.activities.filter(a=>a.done).length,pct=Math.round(done/total*100);
+  return `<details class="history-item"><summary>${dateLabel(k)} — ${pct}%</summary><small>${done} de ${total} atividades concluídas</small><ul>${sorted(day).map(a=>`<li>${a.done?'✅':'⬜'} ${escapeHTML(a.title)} — ${clock(a.start)}</li>`).join('')}</ul></details>`;
+ }).join('');
 }
 function generate(){
-  const wake=mins($('wake').value), sleep=mins($('sleep').value);
-  if(!Number.isFinite(wake)||!Number.isFinite(sleep)||sleep<=wake){alert('Confira os horários: dormir precisa ser depois de acordar.');return}
-  const likes=$('likes').value.toLowerCase(), goals=$('goals').value.toLowerCase(), energy=$('energy').value;
-  activities=[];
-  const fixedStart=$('schoolStart').value?mins($('schoolStart').value):null;
-  const fixedEnd=$('schoolEnd').value?mins($('schoolEnd').value):null;
-  add('Acordar, higiene e arrumar a cama',wake,30);
-  add('Café da manhã',wake+30,30);
-  if(fixedStart!==null&&fixedEnd!==null&&fixedEnd>fixedStart){
-    add('Escola / compromisso fixo',fixedStart,fixedEnd-fixedStart);
-    if(fixedStart>wake+60)add('Tempo para se preparar e deslocar',Math.max(wake+60,fixedStart-30),Math.min(30,fixedStart-(wake+60)));
-  }
-  const busy=fixedStart!==null&&fixedEnd!==null&&fixedEnd>fixedStart;
-  const midday=busy?fixedEnd:wake+180;
-  if(midday+45<sleep)add('Almoço e pausa',Math.max(midday,wake+120),45);
-  let studyStart=energy==='morning'?wake+90:(energy==='afternoon'?Math.max(midday+60,wake+240):Math.max(sleep-240,wake+300));
-  if(busy&&studyStart>=fixedStart&&studyStart<fixedEnd)studyStart=fixedEnd+30;
-  if(studyStart+50<sleep)add(goals.includes('estud')?'Estudo / tarefa prioritária':'Estudo ou aprendizado',studyStart,50);
-  let hobby=likes.includes('futebol')?'Futebol / atividade física':likes.includes('jogo')?'Tempo para videogame':likes.includes('desenh')?'Desenho / criatividade':'Hobby que você gosta';
-  let hobbyStart=Math.min(sleep-150,Math.max(studyStart+70,midday+100));
-  if(busy&&hobbyStart>=fixedStart&&hobbyStart<fixedEnd)hobbyStart=fixedEnd+60;
-  if(hobbyStart+45<sleep)add(hobby,hobbyStart,45);
-  if(goals.trim()&& !goals.includes('estud') && hobbyStart+70<sleep)add('Praticar: '+goals.split(/[,.;]/)[0],hobbyStart+60,30);
-  add('Tempo livre / família',Math.max(wake+60,sleep-110),40);
-  add('Desacelerar e se preparar para dormir',sleep-60,60);
-  $('dayLabel').textContent='Rotina sugerida • '+new Date().toLocaleDateString('pt-BR');
-  save();
+ const wake=mins($('wake').value),sleep=mins($('sleep').value);
+ if(!Number.isFinite(wake)||!Number.isFinite(sleep)||sleep<=wake){alert('Confira os horários: dormir precisa ser depois de acordar.');return;}
+ const fs=$('schoolStart').value,fe=$('schoolEnd').value;
+ const fixedStart=fs?mins(fs):null,fixedEnd=fe?mins(fe):null;
+ if((fs&&!fe)||(!fs&&fe)||(fixedStart!==null&&fixedEnd<=fixedStart)){alert('Confira os horários do compromisso.');return;}
+ const likes=$('likes').value.toLowerCase(),goals=$('goals').value.trim(),energy=$('energy').value;
+ current.activities=[];
+ add('Acordar, higiene e arrumar a cama',wake,30);
+ add('Café da manhã',wake+30,30);
+ if(fixedStart!==null){
+  add('Escola / compromisso fixo',fixedStart,fixedEnd-fixedStart);
+  if(fixedStart>wake+60)add('Preparação e deslocamento',wake+60,Math.min(30,fixedStart-wake-60));
+ }
+ const midday=fixedEnd!==null?fixedEnd:wake+180;
+ if(midday+45<sleep)add('Almoço e pausa',Math.max(midday,wake+120),45);
+ let study=energy==='morning'?wake+90:energy==='afternoon'?Math.max(midday+60,wake+240):Math.max(sleep-240,wake+300);
+ if(fixedStart!==null&&study>=fixedStart&&study<fixedEnd)study=fixedEnd+30;
+ if(study+50<sleep)add(goals.toLowerCase().includes('estud')?'Estudo / tarefa prioritária':'Estudo ou aprendizado',study,50);
+ const hobby=likes.includes('futebol')?'Futebol / atividade física':likes.includes('jogo')?'Tempo para videogame':likes.includes('desenh')?'Desenho / criatividade':'Hobby que você gosta';
+ let hobbyStart=Math.min(sleep-150,Math.max(study+70,midday+100));
+ if(fixedStart!==null&&hobbyStart>=fixedStart&&hobbyStart<fixedEnd)hobbyStart=fixedEnd+60;
+ if(hobbyStart+45<sleep)add(hobby,hobbyStart,45);
+ if(goals&&!goals.toLowerCase().includes('estud')&&hobbyStart+90<sleep)add('Praticar: '+goals.split(/[,.;]/)[0],hobbyStart+60,30);
+ if(sleep-110>=wake)add('Tempo livre / família',Math.max(wake+60,sleep-110),40);
+ if(sleep-60>=wake)add('Desacelerar e se preparar para dormir',sleep-60,60);
+ save();render();
 }
-$('generate').addEventListener('click',generate);
+$('generate').addEventListener('click',()=>{
+ if(current.activities.length&&!confirm('Substituir as atividades de hoje pela nova rotina?'))return;
+ generate();
+});
 $('saveProfile').addEventListener('click',()=>{
-  profile={wake:$('wake').value,sleep:$('sleep').value,schoolStart:$('schoolStart').value,schoolEnd:$('schoolEnd').value,likes:$('likes').value,goals:$('goals').value,energy:$('energy').value};
-  localStorage.setItem('meuDiaProfile',JSON.stringify(profile));alert('Preferências salvas neste aparelho!');
+ data.profile={wake:$('wake').value,sleep:$('sleep').value,schoolStart:$('schoolStart').value,schoolEnd:$('schoolEnd').value,likes:$('likes').value,goals:$('goals').value,energy:$('energy').value};
+ save();alert('Preferências salvas neste aparelho!');
 });
 $('add').addEventListener('click',()=>{
-  const t=$('newTime').value,d=Number($('newDuration').value),name=$('newTitle').value;
-  if(!t||!name.trim()||d<5){alert('Informe atividade, horário e duração válida.');return}
-  add(name,mins(t),d);$('newTitle').value='';save();
+ const t=$('newTime').value,d=Number($('newDuration').value),name=$('newTitle').value;
+ if(!t||!name.trim()||d<5||d>360){alert('Informe atividade, horário e duração válida.');return;}
+ add(name,mins(t),d);$('newTitle').value='';save();render();
 });
-$('clear').addEventListener('click',()=>{if(confirm('Apagar todas as atividades da rotina?')){activities=[];save()}});
+$('clear').addEventListener('click',()=>{
+ if(confirm('Apagar todas as atividades de hoje?')){current.activities=[];save();render();}
+});
 $('print').addEventListener('click',()=>window.print());
-if(profile){for(const k of Object.keys(profile))if($(k))$(k).value=profile[k]}
-render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+if(data.profile){Object.keys(data.profile).forEach(k=>{if($(k))$(k).value=data.profile[k];});}
+save();render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
