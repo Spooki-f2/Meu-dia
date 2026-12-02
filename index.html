@@ -50,7 +50,15 @@ button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>☀️ Meu Dia</h1><p>Sua rotina, suas metas, seu progresso!</p></div></header>
+<header>
+  <div class="wrap">
+    <h1>☀️ Meu Dia</h1>
+    <p>Sua rotina, suas metas, seu progresso!</p>
+    <div style="margin-top: 12px;">
+      <button class="secondary" id="enableNotif" style="font-size: 12px; padding: 7px 12px;">🔔 Ativar Alertas e Vibração</button>
+    </div>
+  </div>
+</header>
 <main class="wrap">
 <section class="panel">
 <h2>🏆 Seu progresso</h2>
@@ -87,7 +95,7 @@ button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
 <span class="tag" id="dayLabel">Meu dia</span>
 <div id="schedule" class="empty">Preencha suas preferências e toque em “Criar minha rotina”.</div>
 <div class="actions"><button class="secondary" id="clear">Limpar rotina de hoje</button><button class="secondary" id="print">Imprimir / salvar em PDF</button></div>
-<p class="notice">Marque a caixinha quando concluir cada atividade.</p>
+<p class="notice">Marque a caixinha quando concluir cada atividade. O telemóvel vibrará no horário programado se a página estiver aberta!</p>
 </section>
 
 <section class="panel">
@@ -131,7 +139,7 @@ let current = getDay(today());
 function save(){localStorage.setItem('meuDiaV2',JSON.stringify(data));}
 function add(title,start,duration){
  if(!title.trim() || !Number.isFinite(start) || !Number.isFinite(duration) || duration<5 || duration>360) return;
- current.activities.push({id:String(Date.now()+Math.random()),title:title.trim(),start,duration,done:false});
+ current.activities.push({id:String(Date.now()+Math.random()),title:title.trim(),start,duration,done:false,notified:false});
 }
 function sorted(day){return [...day.activities].sort((a,b)=>a.start-b.start);}
 function completed(day){return !!day && day.activities.length>0 && day.activities.every(a=>a.done);}
@@ -149,6 +157,52 @@ function getStreak(){
  }
  return n;
 }
+
+// Sistema de Notificações e Vibração
+$('enableNotif').addEventListener('click', () => {
+  if (!('Notification' in window)) {
+    alert('Este navegador não suporta notificações.');
+    return;
+  }
+  Notification.requestPermission().then(permission => {
+    if (permission === 'granted') {
+      alert('Alertas ativados com sucesso! O telemóvel irá avisar-te quando chegar a hora das atividades.');
+      if('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
+    } else {
+      alert('Permissão de notificações negada.');
+    }
+  });
+});
+
+function checkAlarms() {
+  const now = new Date();
+  const currentMins = now.getHours() * 60 + now.getMinutes();
+  
+  current.activities.forEach(a => {
+    // Se a atividade começa exatamente agora e ainda não foi notificada
+    if (a.start === currentMins && !a.notified) {
+      a.notified = true;
+      save();
+      
+      // Tocar vibração no telemóvel ([vibra, pausa, vibra, pausa...])
+      if ('vibrate' in navigator) {
+        navigator.vibrate([500, 200, 500, 200, 500]);
+      }
+      
+      // Disparar notificação do sistema se permitido
+      if (window.Notification && Notification.permission === 'granted') {
+        new Notification('Hora da atividade! ⏰', {
+          body: `${a.title} começa agora (${clock(a.start)}).`,
+          icon: 'icon.svg'
+        });
+      }
+    }
+  });
+}
+
+// Verificar a cada 30 segundos se chegou o horário de alguma atividade
+setInterval(checkAlarms, 30000);
+
 function render(){
  current=getDay(today());
  const list=sorted(current);
